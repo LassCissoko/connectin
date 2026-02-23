@@ -12,17 +12,37 @@ class User extends Authenticatable
     /** @use HasFactory<\Database\Factories\UserFactory> */
     use HasFactory, Notifiable;
 
+    protected $table = 'users';
     /**
      * The attributes that are mass assignable.
      *
      * @var list<string>
      */
     protected $fillable = [
-        'name',
+        'id',
+        'firstname',
+        'lastname',
         'email',
         'password',
+        'created_at',
+        'updated_at'
     ];
 
+
+    public function Post() {
+        return $this->hasMany(Post::class,'user_id', 'id');
+    }
+
+    public function PostLike() {
+        return $this->hasMany(PostLike::class,'user_id', 'id');
+    }
+
+    public function Comment() {
+        return $this->hasMany(Comment::class,'user_id', 'id');
+    }
+    public function CommentLike() {
+        return $this->hasMany(CommentLike::class,'user_id', 'id');
+    }
     /**
      * The attributes that should be hidden for serialization.
      *
