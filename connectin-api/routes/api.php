@@ -1,12 +1,14 @@
 <?php
 
-use Illuminate\Http\Request;
+// use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
+use Symfony\Component\HttpFoundation\Request;
 
-// Route::get('/user', function (Request $request) {
-//     return $request->user();
-// })->middleware('auth:sanctum');
+Route::get('/user', function (Request $request) {
+    
+})->middleware('auth:sanctum');
 
-Route::get("/", function() {
-    return ("Bienvenue dans l'API");
-});
+// Route::get("/ping", function () {
+//     return response()->json(["status" => "ok", "message" => "API fonctionnelle"]);
+// });
+
