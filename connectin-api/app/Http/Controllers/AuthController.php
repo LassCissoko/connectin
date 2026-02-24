@@ -7,12 +7,27 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rules\Password;
 
+
+use Symfony\Component\Routing\Loader\Configurator\Routes;
 use function Laravel\Prompts\error;
 
 class AuthController extends Controller
 {
-    //
-    public function register( Request $request) {
+
+    public function showSignUp() {
+        if(Auth::check()) {
+        return redirect()->route('api.php');
+        }
+        // Redirection vers la page de connexion
+    }
+    public function showFormLogin() {
+        if(Auth::check()) {
+        return redirect()->route('api.php');
+        }
+        // Redirection vers la page de connexion
+    }
+
+    public function register(Request $request) {
         $credentials = $request->validate([
         "firstname" => ["required", "string", "max:255"],
         "lasttname" => ["required", "string", "max:255"],
@@ -35,4 +50,23 @@ class AuthController extends Controller
         'token' =>$token
         ], 201); // 201 Crée avec succès 
     }
+
+    public function login(Request $request) {
+        $request->validate([
+        'email' => 'required',
+        'password' => 'required'
+        ]);
+
+        if (Auth::attempt($request->only('email', 'password'))) {
+            // Redirection vers la page d'accueil
+        }
+
+        return response()->json(["Identifiants incorrects"]);
+    }
+
+    public function logout() {
+        Auth::logout();
+        // Redirection vers la page de connexion
+    }
 };
+
