@@ -1,8 +1,6 @@
 CREATE DATABASE connectin;
 USE connectin;
-
-
-
+ 
 CREATE TABLE users (
   id integer PRIMARY KEY NOT NULL AUTO_INCREMENT,
   firstname varchar(255) NOT NULL,
@@ -20,6 +18,7 @@ CREATE TABLE posts (
   created_at datetime,
   updated_at datetime
 );
+ 
 CREATE TABLE comments(
   id integer PRIMARY KEY NOT NULL AUTO_INCREMENT,
   content text,
