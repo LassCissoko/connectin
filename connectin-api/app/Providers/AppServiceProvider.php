@@ -2,8 +2,9 @@
 
 namespace App\Providers;
 
+// use Illuminate\Support\Facades\Password;
+use Illuminate\Validation\Rules\Password;
 use Illuminate\Support\ServiceProvider;
-
 class AppServiceProvider extends ServiceProvider
 {
     /**
@@ -17,8 +18,12 @@ class AppServiceProvider extends ServiceProvider
     /**
      * Bootstrap any application services.
      */
-    public function boot(): void
-    {
-        //
+    public function boot(): mixed
+       {
+        return Password::min(8)
+        ->mixedCase()
+        ->numbers()
+        ->symbols()
+        ->uncompromised();
     }
 }
