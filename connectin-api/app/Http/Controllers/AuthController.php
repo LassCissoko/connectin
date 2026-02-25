@@ -69,4 +69,3 @@ class AuthController extends Controller
         // Redirection vers la page de connexion
     }
 };
-
