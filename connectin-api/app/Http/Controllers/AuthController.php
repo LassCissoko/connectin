@@ -30,8 +30,8 @@ class AuthController extends Controller
     public function register(Request $request) {
         $credentials = $request->validate([
         "firstname" => ["required", "string", "max:255"],
-        "lasttname" => ["required", "string", "max:255"],
-        "email" => ["email", "required, 'unique:users"], // unique permet de vérifer que l'email est pas déja dans la BDD
+        "lastname" => ["required", "string", "max:255"],
+        "email" => ["email", "required", "unique:users"], // unique permet de vérifer que l'email est pas déja dans la BDD
         "password"=> ["required", "confirmed", Password::defaults()]
         ]);
 
