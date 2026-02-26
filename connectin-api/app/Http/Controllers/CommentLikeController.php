@@ -19,7 +19,7 @@ class CommentLikeController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        
     }
 
     /**

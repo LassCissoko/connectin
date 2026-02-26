@@ -19,7 +19,10 @@ class PostController extends Controller
      */
     public function store(Request $request)
     {
-        //
+      $validated = $request->validate([
+        'content' => 'required|string|max:300'
+      ]);
+      \App\Models\Post::create($validated);
     }
 
     /**
