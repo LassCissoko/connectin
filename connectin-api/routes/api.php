@@ -1,6 +1,7 @@
 <?php
 
 // use Illuminate\Http\Request;
+use App\Http\Controllers\PostController;
 use App\Http\Controllers\CommentLikeController;
 use App\Http\Controllers\PostLikeController;
 use Illuminate\Support\Facades\Route;
@@ -12,6 +13,7 @@ Route::get('/user', function (Request $request) {
 })->middleware('auth:sanctum');
 
 Route::apiResource('user', UserController::class);
+ROute::apiResource('post', PostController::class);
 
 Route::apiResource('like', PostLikeController::class);
 Route::apiResource('commentlike', CommentLikeController::class);

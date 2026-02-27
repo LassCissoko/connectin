@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Models\Post;
+use Illuminate\Support\Facades\Auth;
 
 class PostController extends Controller
 {
@@ -11,7 +13,8 @@ class PostController extends Controller
      */
     public function index()
     {
-        //
+        $posts = Post::with('user')->latest()->get();
+        return response()->json($posts, 200);
     }
 
     /**
@@ -22,30 +25,47 @@ class PostController extends Controller
       $validated = $request->validate([
         'content' => 'required|string|max:300'
       ]);
-      \App\Models\Post::create($validated);
+      Post::create([
+        "content" => $validated["content"],
+        "user" => Auth::id()
+      ]);
+      return response()->json($request, 201);
     }
 
     /**
      * Display the specified resource.
      */
-    public function show(string $id)
+    public function show(Post $post)
     {
-        //
+        return response()->json($post, 200);
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(Request $request, Post $post)
     {
-        //
+        if (Auth::id() !== $post->user_id) {
+            return response()->json(["message" => "Non autorisé"], 403);
+        }
+
+        $validated = $request->validate([
+        "content" => "required|string|max:300"
+        ]);
+
+        $post->update($validated);
+        return response()->json($post, 200);
     }
 
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
+    public function destroy(Request $request, Post $post)
     {
-        //
+        if (Auth::id() !== $post->user_id) {
+        return response()->json(['message' => 'Non autoisé'], 403);
+    }
+     $post->delete();
+     return response()->json(['message' => "Le poste à bien était supprimé"], 200);
     }
 }
