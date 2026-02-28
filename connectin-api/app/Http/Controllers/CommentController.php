@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+
 use App\Models\{Comment, Post};
 
 class CommentController extends Controller
@@ -22,7 +24,8 @@ class CommentController extends Controller
     public function store(Request $request)
     {
         $validated = $request->validate([
-        'content' => 'required|string|max:300'
+        'content' => 'required|string|max:300',
+        "user" => Auth::id()
       ]);
       Comment::create($validated);
     }
@@ -38,16 +41,29 @@ class CommentController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(Request $request, Comment $comment)
     {
-        //
+        if (Auth::id() !== $comment->user_id) {
+            return response()->json(["message" => "Modification non autorisé"], 403);
+        }
+
+        $validated = $request->validated([
+        "content" => "required|string|max:300"
+        ]);
+
+        $comment->update($validated);
+        return response()->json($comment, 200);
     }
 
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
+    public function destroy(Request $request, Comment $comment)
     {
-        //
+        if (Auth::id() != $comment->user_id) {
+            return response()->json(["message" => "Supression non autorisé"], 403);
+        }
+        $comment->delete();
+        return response()->json(["message" => "Le commentaire à bien était supprimé"], 200);
     }
 }

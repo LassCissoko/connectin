@@ -46,7 +46,7 @@ class PostController extends Controller
     public function update(Request $request, Post $post)
     {
         if (Auth::id() !== $post->user_id) {
-            return response()->json(["message" => "Non autorisé"], 403);
+            return response()->json(["message" => "Modification non autorisé"], 403);
         }
 
         $validated = $request->validate([
@@ -63,7 +63,7 @@ class PostController extends Controller
     public function destroy(Request $request, Post $post)
     {
         if (Auth::id() !== $post->user_id) {
-        return response()->json(['message' => 'Non autoisé'], 403);
+        return response()->json(['message' => 'Supression non autoisé'], 403);
     }
      $post->delete();
      return response()->json(['message' => "Le poste à bien était supprimé"], 200);
