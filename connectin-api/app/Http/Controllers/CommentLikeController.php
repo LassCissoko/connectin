@@ -2,8 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Http\Request;
 use App\Models\Comment;
+use App\Models\User;
 
 class CommentLikeController extends Controller
 {
@@ -18,13 +20,13 @@ class CommentLikeController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Comment $comment, Request $request)
-    {
-        $comment->likes()->updateOrCreate([
-            'user_id' => $request->user()->id
-        ]);
-        return back();
-    }
+    // public function store(Comment $comment, Request $request)
+    // {
+    //     $comment->likes()->updateOrCreate([
+    //         'user_id' => $request->user()->id
+    //     ]);
+    //     return back();
+    // }
 
     /**
      * Display the specified resource.
@@ -45,10 +47,27 @@ class CommentLikeController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(Comment $comment, Request $request)
-    {
-        $comment->likes()->where('user_id', $request->user()->id)->delete();
+    // public function destroy(Comment $comment, Request $request)
+    // {
+    //     $comment->likes()->where('user_id', $request->user()->id)->delete();
 
-        return back();
+    //     return back();
+    // }
+
+    public function toggle(Comment $comment)
+    {
+        $user = Auth::id();
+
+        $like = $comment->likes()->where("user_id", $user)->first();
+
+        if ($like) {
+            $like->delete();
+            return response()->json(['message' => "Like supprimé", 'liked' => false]);
+        }
+        $comment->likes()->create([
+            'user_id' => $user
+        ]);
+
+        return response()->json(['message' => 'Commentaire liké !', 'liked' => true], 201);
     }
 }

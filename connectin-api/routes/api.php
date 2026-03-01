@@ -1,12 +1,13 @@
 <?php
 
 // use Illuminate\Http\Request;
+namespace App\Http\Controllers;
 
+use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\CommentController;
 use App\Http\Controllers\PostController;
 use App\Http\Controllers\CommentLikeController;
 use App\Http\Controllers\PostLikeController;
-use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\UserController;
 use Dom\Comment;
 use Symfony\Component\HttpFoundation\Request;
@@ -38,7 +39,7 @@ Route::post('/comment',[CommentController::class, "update"])->name('comment.upda
 Route::delete('/comment', [CommentController::class, 'delete'])->name('comment.delete');
 
 // Routes pour la création et suppression des likes des commentaires
-Route::post('/comment/{post}/like', [CommentLikeController::class, 'store'])->name('comment.likes.store');
-Route::delete('/likes/{like}', [CommentLikeController::class, 'destroy'])->name('comment.likes.destroy');
-
+// Route::post('/comment/{post}/like', [CommentLikeController::class, 'store'])->name('comment.likes.store');
+// Route::delete('/likes/{like}', [CommentLikeController::class, 'destroy'])->name('comment.likes.destroy');
+Route::post('/comment/{comment}/like', [CommentLikeController::class, 'toggle'])->name('comment.like')->middleware('auth:sanctum');
 
