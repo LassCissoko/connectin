@@ -1,4 +1,4 @@
-CREATE DATABASE connectin;
+-- CREATE DATABASE connectin;
 USE connectin;
  
 CREATE TABLE users (
