@@ -1,7 +1,7 @@
 <?php
 
 namespace App\Http\Controllers;
-
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Http\Request;
 use App\Models\Post;
 
@@ -18,13 +18,13 @@ class PostLikeController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request, Post $post)
-    {
-        $post->likes()->updateOrCreate([
-            'user_id' => $request->user()->id
-        ]);
-        return back();
-    }
+    // public function store(Request $request, Post $post)
+    // {
+    //     $post->likes()->updateOrCreate([
+    //         'user_id' => $request->user()->id
+    //     ]);
+    //     return back();
+    // }
 
     /**
      * Display the specified resource.
@@ -45,11 +45,27 @@ class PostLikeController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(Post $post, Request $request)
-    {
-        $post->likes()->where('user_id', $request->user()->id)->delete();
+    // public function destroy(Post $post, Request $request)
+    // {
+    //     $post->likes()->where('user_id', $request->user()->id)->delete();
 
-        return back();
-    }
-    
+    //     return back();
+    // }
+
+    public function toggle(Post  $post)
+    {
+        $user = Auth::id();
+
+        $like = $post->likes()->where('user_id', $user)->first();
+
+        if ($like) {
+            $like->delete();
+            return response()->json(['message' => 'Like supprimé', 'liked' => false]);
+        }
+        $post->likes()->create([
+            'user_id' => $user
+        ]);
+
+        return response()->json(['message' => 'Poste liké !', 'liked' => true], 201);
+        }
 }

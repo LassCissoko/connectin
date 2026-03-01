@@ -20,13 +20,18 @@ class CommentController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(Request $request, Post $post)
     {
         $validated = $request->validate([
         'content' => 'required|string|max:300',
-        "user" => Auth::id()
       ]);
-      Comment::create($validated);
+
+      $comment = $post->comments()->create([
+        'content' => $validated['content'],
+        'user_id' => Auth::id()
+      ]);
+
+      return response()->json($comment, 201);
     }
 
     /**

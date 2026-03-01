@@ -23,8 +23,12 @@ class PostLike extends Model
         return $this->belongsTo(Post::class, 'post_id', 'id');
     }
 
-    public function store(Request $request, Post $post)
-    {
-        $post->isLikedBy($request->user());
+    // public function store(Request $request, Post $post)
+    // {
+    //     $post->isLikedBy($request->user());
+    // }
+    
+    public function likes() {
+        return $this->hasMany(PostLike::class);
     }
 }
