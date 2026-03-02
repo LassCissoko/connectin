@@ -32,3 +32,4 @@ class PostLike extends Model
         return $this->hasMany(PostLike::class);
     }
 }
+
