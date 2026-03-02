@@ -32,6 +32,7 @@ Route::put('/comment/{comment}',[CommentController::class, "update"])->name('com
 Route::delete('/comment/{comment}', [CommentController::class, 'delete'])->name('comment.delete')->middleware('auth:sanctum');
 
 
+Route::put('/users/{user}/password', [UserController::class, 'updatePassword'])->name('user.password.update')->middleware('auth:sanctum');
 
 Route::get("/ping", function () {
     return response()->json(["status" => "ok", "message" => "API fonctionnelle"]);

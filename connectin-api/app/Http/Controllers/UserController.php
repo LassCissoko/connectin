@@ -2,8 +2,11 @@
 
 namespace App\Http\Controllers;
 
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rules\Password;
 use App\Models\User;
+use Illuminate\Support\Facades\Hash;
 
 class UserController extends Controller
 {
@@ -36,9 +39,50 @@ class UserController extends Controller
      */
     public function update(Request $request, string $id)
     {
+
+        if(Auth::id() != $id) {
+            return response()->json(['message' => "Action non autorisée"], 403);
+        }
+
         $user = User::findOrFail($id);
-        $user->update($request->all());
-        return response()->json($user);
+
+        // Modification  du profil
+        $validated = $request->validate([
+        'firstname' => 'sometimes|string|max:255',
+        'lastname' => 'sometimes|string|max:255',
+        'email' => 'sometimes|email|unique:users,email,' . $user->id
+        ]);
+
+        $user->update($validated);
+
+        return response()->json([
+        'message' => "Votre profil à était mis à jour !",
+        'user' => $user
+        ], 200);
+    }
+
+    public function updatePassword(Request $request, $id) {
+        if(Auth::id() != $id) {
+            return response()->json(['message' => "Action non autorisée"], 403);
+        }
+
+        $user = User::findOrFail($id);
+
+        $request->validate([
+        'current_password' => 'required|string',
+        'new_password' => ['required', 'confirmed', Password::min(8)]
+        ]);
+
+        if (!Hash::check($request->current_password, $user->password)) {
+            return response()->json(['message' => "L'ancien mot de passe est incorrect"], 422);
+        }
+
+        $user->update([
+            'password' => Hash::make($request->new_password)
+        ]);
+
+        return response()->json(['message' => "Mot de passe modifié avec succès !"]);
+
     }
 
     /**
@@ -46,7 +90,11 @@ class UserController extends Controller
      */
     public function destroy(string $id)
     {
+        if(Auth::id() != $id) {
+            return response()->json(['message' => "Action non autorisée"], 403);
+        }
+
         User::findOrFail($id)->delete();
-        return response()->json(null, 204);
+        return response()->json(['message' => "Compte supprimé", 200]);
     }
 }
