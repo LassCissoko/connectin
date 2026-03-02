@@ -11,6 +11,7 @@ use App\Http\Controllers\PostLikeController;
 use App\Http\Controllers\UserController;
 // use Symfony\Component\HttpFoundation\Request;
 use App\Models\Comment;
+use Illuminate\Auth\Events\Logout;
 use Symfony\Component\HttpKernel\HttpCache\Store;
 use Illuminate\Http\Request;
  
@@ -39,5 +40,6 @@ Route::get("/ping", function () {
 });
  
 
-// Route::post('/register', [AuthController::class, 'showSignUp'])->name('register');
-Route::post('/register', [AuthController::class, 'register'])->name('registration.register');
+Route::post('/register', [AuthController::class, 'register'])->name('registration');
+Route::post('/login', [AuthController::class, 'login'])->name('login');
+Route::post('/logout', [AuthController::class, 'logout'])->name('logout')->middleware('auth:sanctum');
