@@ -9,18 +9,18 @@ use App\Http\Controllers\PostController;
 use App\Http\Controllers\CommentLikeController;
 use App\Http\Controllers\PostLikeController;
 use App\Http\Controllers\UserController;
-use Symfony\Component\HttpFoundation\Request;
+// use Symfony\Component\HttpFoundation\Request;
 use App\Models\Comment;
 use Symfony\Component\HttpKernel\HttpCache\Store;
+use Illuminate\Http\Request;
  
 Route::get('/user', function (Request $request) {
- 
+ return $request->user();
 })->middleware('auth:sanctum');
  
 // Ressource pour afficher les utilisateurs & postes
 Route::apiResource('users', UserController::class);
 Route::apiResource('posts', PostController::class);
- 
  
 // Route pour la gestions des likes
 Route::post('/post/{post}/like', [PostLikeController::class, 'toggle'])->name('posts.likes')->middleware('auth:sanctum');
@@ -38,3 +38,6 @@ Route::get("/ping", function () {
     return response()->json(["status" => "ok", "message" => "API fonctionnelle"]);
 });
  
+
+// Route::post('/register', [AuthController::class, 'showSignUp'])->name('register');
+Route::post('/register', [AuthController::class, 'register'])->name('registration.register');
