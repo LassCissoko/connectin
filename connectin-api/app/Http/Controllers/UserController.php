@@ -61,12 +61,10 @@ class UserController extends Controller
         ], 200);
     }
 
-    public function updatePassword(Request $request, $id) {
-        if(Auth::id() != $id) {
-            return response()->json(['message' => "Action non autorisée"], 403);
-        }
+    public function updatePassword(Request $request) {
+        /**@var \App\Models\User $user*/
+        $user = Auth::user();
 
-        $user = User::findOrFail($id);
 
         $request->validate([
         'current_password' => 'required|string',
@@ -76,7 +74,6 @@ class UserController extends Controller
         if (!Hash::check($request->current_password, $user->password)) {
             return response()->json(['message' => "L'ancien mot de passe est incorrect"], 422);
         }
-
         $user->update([
             'password' => Hash::make($request->new_password)
         ]);

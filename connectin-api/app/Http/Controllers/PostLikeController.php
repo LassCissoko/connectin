@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Http\Request;
 use App\Models\Post;
+use App\Models\PostLike;
 
 class PostLikeController extends Controller
 {
@@ -52,7 +53,7 @@ class PostLikeController extends Controller
     //     return back();
     // }
 
-    public function toggle(Post  $post)
+    public function toggle(Post $post)
     {
         $user = Auth::id();
 
@@ -60,12 +61,12 @@ class PostLikeController extends Controller
 
         if ($like) {
             $like->delete();
-            return response()->json(['message' => 'Like supprimé', 'liked' => false]);
+            return response()->json(['message' => 'Vous aimez plus le post !', 'liked' => false]);
         }
         $post->likes()->create([
             'user_id' => $user
         ]);
 
-        return response()->json(['message' => 'Poste liké !', 'liked' => true], 201);
+        return response()->json(['message' => 'Vous aimez le post !', 'liked' => true], 201);
         }
 }

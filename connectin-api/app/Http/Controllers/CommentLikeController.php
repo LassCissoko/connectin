@@ -62,12 +62,12 @@ class CommentLikeController extends Controller
 
         if ($like) {
             $like->delete();
-            return response()->json(['message' => "Like supprimé", 'liked' => false]);
+            return response()->json(['message' => "Vous n'aimez plus le commentaire", 'liked' => false]);
         }
         $comment->likes()->create([
             'user_id' => $user
         ]);
 
-        return response()->json(['message' => 'Commentaire liké !', 'liked' => true], 201);
+        return response()->json(['message' => 'Vous aimez le commentaire !', 'liked' => true], 201);
     }
 }

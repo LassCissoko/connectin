@@ -15,24 +15,6 @@ use function Laravel\Prompts\error;
 class AuthController extends Controller
 {
 
-    // public function showSignUp() {
-    //     if(Auth::check()) {
-    //     // return redirect()->route('api.php');
-    //     return response()->json(['message' => "Connexion réussie"]);
-    //     }
-    //     // Redirection vers la page de connexion
-    //     // return response()->json(['message' => "Erreur de connexion"]);
-        
-
-    // }
-    // public function showFormLogin() {
-    //     if(Auth::check()) {
-    //     return redirect()->route('api.php');
-    //     }
-    //     // Redirection vers la page de connexion
-    //     return response()->json(['message' => "Erreur de connexion"]);
-    // }
-
     public function register(Request $request) {
         $credentials = $request->validate([
         "firstname" => ["required", "string", "max:255"],
