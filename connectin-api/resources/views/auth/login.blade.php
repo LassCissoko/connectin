@@ -17,7 +17,7 @@
             <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
         @endif
     </head>
-    <body class="bg-[#F0F6FF]  min-h-screen w-full ">
+    <body class="bg-[#F0F6FF]  min-h-screen w-full h-full">
 
     <div class="flex w-full flex-grow">
         
@@ -28,10 +28,10 @@
                         <p class="pt-[45px] text-[30px]">Connect'in</p>
                     </div>
 
-            <h4 class="text-[50px] w-[700px] mt-[300px] ml-[180px] justify-center font-bold text-blue-900">Connectez vous et rejoignez vos collègues</h4>
+            <h4 class="text-[50px] w-[700px] mt-[300px] ml-[180px] justify-center font-bold text-blue-900">Connectez vous et rejoignez vos collègues.</h4>
         </div>  
 
-        <div class="h-1/1 w-[10px] bg-black border-black  to-black placeholder-black "></div>
+        <div class="h-2/2 w-[1px] bg-black "></div>
 
 
         <div class="w-[730px] h-full">
@@ -39,19 +39,19 @@
 
         <div>
 
-            <form class="flex flex-col mt-[310px] mr-[px] align-middle justify-center ml-[170px]">
+            <form class="flex flex-col mt-[280px] mr-[px] align-middle justify-center ml-[170px]">
                 <label for="email" class="mb-[20px] font-medium">Se connecter à Connect'in</label>
                 <input type="text" id="email" name="email" class="w-[430px] h-[50px] rounded-[13px] mb-[20px]" placeholder="Entrez votre email">
                 <input type="text"  id="password " class="w-[430px] rounded-[13px] h-[50px]" name="password" placeholder="Entrez votre mot de passe">
-                <button class="w-[430px] h-[36px] bg-[#145CFB] justify-center text-white mt-[30px] rounded-[10px]" type="submit">Se connecter</button>
-                <button class="w-[430px] h-[36px] bg-[#F0F6FF] justify-center  text-[#145CFB] border-[#145CFB] border-[2px] mt-[100px] rounded-[10px]" type="submit">Créer un compte</button>
+                <button class="w-[430px] h-[36px] bg-[#145CFB] justify-center text-white mt-[30px] rounded-[10px]   border border-transparent hover:border-[#19140035] dark:hover:border-[#3E3E3A]" type="submit">Se connecter</button>
+                <a href="{{ route('register') }}" class="w-[430px] h-[36px] flex align-middle bg-[#F0F6FF] justify-center  text-[#145CFB] border-[#145CFB] border-[2px] mt-[100px] rounded-[10px]  hover:bg-[#145CFB] hover:text-white" type="submit">Créer un compte </a>
             </form>
         </div>    
             
         </div>
         
     </div>
-    <footer class="w-full">
+    <footer class="w-full mt-[170px]">
             <div class="flex justify-center">
 
                 <div class="w-[1500px] h-[1px] bg-black mb-[60px]"></div>
