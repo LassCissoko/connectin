@@ -19,6 +19,9 @@ Route::post('/login', [AuthController::class, 'login'])->name('login.submit');
 Route::get('/welcome', [AuthController::class, 'showFormWelcome'])->name('welcome');
 Route::post('/welcome', [AuthController::class, 'welcome'])->name('welcome.submit');
 
+Route::get('/accueil', [AuthController::class, 'showFormAccueil'])->name('accueil');
+Route::post('/accueil', [AuthController::class, 'accueil'])->name('accueil.submit');
+
 Route::get('/login', function () {
     return view('auth.login');
 })->name('login');
@@ -30,3 +33,7 @@ Route::get('/register', function () {
 Route::get('/welcome', function () {
     return view('auth.welcome');
 })->name('welcome');
+
+Route::get('/accueil', function () {
+    return view('auth.accueil');
+})->name('accueil');
