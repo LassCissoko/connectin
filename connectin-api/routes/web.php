@@ -16,6 +16,9 @@ Route::post('/register', [AuthController::class, 'signUp'])->name('registration.
 Route::get('/login', [AuthController::class, 'showFormLogin'])->name('login');
 Route::post('/login', [AuthController::class, 'login'])->name('login.submit');
 
+Route::get('/welcome', [AuthController::class, 'showFormWelcome'])->name('welcome');
+Route::post('/welcome', [AuthController::class, 'welcome'])->name('welcome.submit');
+
 Route::get('/login', function () {
     return view('auth.login');
 })->name('login');
@@ -23,3 +26,7 @@ Route::get('/login', function () {
 Route::get('/register', function () {
     return view('auth.register');
 })->name('register');
+
+Route::get('/welcome', function () {
+    return view('auth.welcome');
+})->name('welcome');

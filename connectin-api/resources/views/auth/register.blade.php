@@ -23,15 +23,18 @@
         
 
         <div class="w-3/5 h-full">
-            <div class="flex ml-[80px]">
-                        <img src="{{ asset('assets/users.svg') }}" alt="icone connectin" class="w-[70px] h-[60px] mt-[30px]">
-                        <p class="pt-[45px] text-[30px]">Connect'in</p>
-                    </div>
+            <a href="{{ route('welcome') }}">
 
-            <h4 class="text-[50px] w-[700px] mt-[300px] ml-[180px] justify-center font-bold text-blue-900">L'espace où vos projets et vos équipes se rencontrent.</h4>
+                <div class="flex ml-[80px]">
+                    <img src="{{ asset('assets/users.svg') }}" alt="icone connectin"  class="w-[70px] h-[60px] mt-[30px]">
+                    <p class="pt-[45px] text-[30px]" >Connect'in</p>
+                </div>
+            </a>
+
+            <h4 class="text-[50px] w-[700px] mt-[280px] ml-[180px] justify-center font-bold text-blue-900">L'espace où vos projets et vos équipes se rencontrent.</h4>
         </div>  
 
-        <div class="h-2/2 w-[1px] bg-black "></div>
+        <div class="w-[1px] bg-black self-stretch"></div>
 
 
         <div class="w-[730px] h-full">
