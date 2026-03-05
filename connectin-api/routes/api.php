@@ -22,7 +22,7 @@ Route::get('/user', function (Request $request) {
 // Route modification de mot de passe
 Route::put('/users/password', [UserController::class, 'updatePassword'])->name('password.update')->middleware('auth:sanctum');
 
- 
+
 // Ressource pour afficher les utilisateurs & postes
 Route::apiResource('users', UserController::class);
 Route::apiResource('posts', PostController::class);
@@ -44,13 +44,15 @@ Route::delete('/comments/{', [CommentController::class, 'destroy'])->name('comme
 Route::post('/posts/{post}/like', [PostLikeController::class, 'toggle'])->name('posts.likes')->middleware('auth:sanctum');
 Route::post('/comments/{comment}/like', [CommentLikeController::class, 'toggle'])->name('comment.like')->middleware('auth:sanctum');
  
-
-
+// Route pour l'authentification
 Route::post('/register', [AuthController::class, 'register'])->name('registration');
 Route::post('/login', [AuthController::class, 'login'])->name('login');
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout')->middleware('auth:sanctum');
 
+// Route pour la supression des compte
+Route::delete('/user/delete', [UserController::class, 'destroy'])->name('user.delete')->middleware('auth:sanctum');
 
+// Test API
 Route::get("/ping", function () {
     return response()->json(["status" => "ok", "message" => "API fonctionnelle"]);
 });

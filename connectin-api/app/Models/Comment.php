@@ -20,9 +20,14 @@ class Comment extends Model
     ];
 
      public function User() {
-        return $this->belongsTo(User::class, 'user_id' , 'id');
-    }
+        // return  $this->belongsTo(User::class, 'user_id' , 'id');
 
+        return $this->belongsTo(User::class, 'user_id')->withDefault([
+            'firstname' => 'Utilisateur',
+            'lastname' => 'Supprimé'
+        ]);
+    }
+    
      public function Post() {
         return $this->belongsTo(Post::class, 'post_id' , 'id');
     }
