@@ -47,16 +47,15 @@ class CommentController extends Controller
      */
     public function update(Request $request, Comment $comment)
     {
-        if (Auth::id() !== $comment->user_id) {
-            return response()->json(["message" => "Modification non autorisé"], 403);
-        }
 
-        $validated = $request->validated([
+        $validated = $request->validate([
         "content" => "required|string|max:300"
         ]);
 
         $comment->update($validated);
-        return response()->json($comment, 200);
+        return response()->json([
+            'status' => 'Commentaire modifié !',
+            'new_commentaire' => $validated], 200);
     }
 
     /**
@@ -68,6 +67,8 @@ class CommentController extends Controller
             return response()->json(["message" => "Supression non autorisé"], 403);
         }
         $comment->delete();
-        return response()->json(["message" => "Le commentaire à bien était supprimé"], 200);
+        return response()->json([
+            "status" => "Le commentaire à bien était supprimé",
+            'comment' => $comment], 200);
     }
 }

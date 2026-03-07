@@ -15,11 +15,12 @@ CREATE TABLE posts (
   id integer PRIMARY KEY NOT NULL AUTO_INCREMENT,
   user_id integer NOT NULL,
   content text,
+  post_likes,
   created_at datetime,
   updated_at datetime
 );
  
-CREATE TABLE comments(
+CREATE TABLE comments (
   id integer PRIMARY KEY NOT NULL AUTO_INCREMENT,
   content text,
   user_id integer,
@@ -31,13 +32,18 @@ CREATE TABLE comments(
 CREATE TABLE post_likes (
   id integer PRIMARY KEY NOT NULL AUTO_INCREMENT,
   user_id integer NOT NULL,
-  post_id integer NOT NULL
+  post_id integer NOT NULL,
+  created_at datetime,
+  updated_at datetime
+
 );
  
 CREATE TABLE comment_likes (
   id INTEGER PRIMARY KEY NOT NULL AUTO_INCREMENT,
   user_id integer NOT NULL,
-  comment_id integer NOT NULL
+  comment_id integer NOT NULL,
+  created_at datetime,
+  updated_at datetime
 );
  
 /* Contraintes des relations*/

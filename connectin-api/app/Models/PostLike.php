@@ -7,12 +7,14 @@ use Illuminate\Http\Request;
 
 class PostLike extends Model
 {
-    protected $table = 'post_like';
+    protected $table = 'post_likes';
 
     protected $fillable = [
         'id',
         'user_id',
-        'post_id'
+        'post_id',
+        'created_at',
+        'updated_at'
     ];
 
     public function user() {

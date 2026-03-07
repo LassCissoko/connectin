@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\User;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rules\Password;
 
 
@@ -13,19 +14,6 @@ use function Laravel\Prompts\error;
 
 class AuthController extends Controller
 {
-
-    public function showSignUp() {
-        if(Auth::check()) {
-        return redirect()->route('api.php');
-        }
-        // Redirection vers la page de connexion
-    }
-    public function showFormLogin() {
-        if(Auth::check()) {
-        return redirect()->route('api.php');
-        }
-        // Redirection vers la page de connexion
-    }
 
     public function register(Request $request) {
         $credentials = $request->validate([
@@ -39,7 +27,7 @@ class AuthController extends Controller
         'firstname' => $credentials['firstname'],
         'lastname' => $credentials['lastname'],
         'email' => $credentials['email'],
-        'password' =>  bcrypt($credentials['password']),
+        'password' =>  Hash::make($credentials['password']),
         ]);
 
         // Génération du token et l'user et directement connecté après l'inscription
@@ -48,7 +36,7 @@ class AuthController extends Controller
         return response()->json([
         'user' => $user,
         'token' =>$token
-        ], 201); // 201 Crée avec succès 
+        ], 201); // 201 Créer avec succès
     }
 
     public function login(Request $request) {
@@ -58,14 +46,35 @@ class AuthController extends Controller
         ]);
 
         if (Auth::attempt($request->only('email', 'password'))) {
-            // Redirection vers la page d'accueil
+            $user = Auth::user();
+            /**@var \App\Models\User $user*/
+            $user->tokens()->delete();
+            $token = $user->createToken('auth_token')->plainTextToken;
+
+            return response()->json([
+                'message' => 'Connexion réussie',
+                'access_token' => $token,
+                'token_type' => 'Bearer',
+                'user' => $user
+            ], 200);
+        // Redirection vers la page d'accueil
         }
 
-        return response()->json(["Identifiants incorrects"]);
+        return response()->json(['message' => 'Identifiants incorrects'], 401);
     }
 
-    public function logout() {
-        Auth::logout();
+    public function logout(Request $request) {
+    $user = Auth::user();
+ 
+    if (!$user) {
+    return response()->json(['message' => 'Utilisateur non authentifié'], 401);
+    }
+        /**@var \App\Models\User $user*/
+        /**@var \Laravel\Sanctum\PersonalAccessToken $token */
+        $token = $user->currentAccessToken();
+        $token->delete();
+
+        return response()->json(['message' => "Déconnexion réuissie & token supprimé"], 200);
         // Redirection vers la page de connexion
     }
 };
