@@ -1,0 +1,16 @@
+services:
+  api:
+    build: ./connectin-api
+    container_name: api-app
+    ports:
+      - "8000:80"
+    volumes:
+      - ./connectin-api:/var/www/html
+
+  front:
+    build: ./connectin-api/Front
+    container_name: front-app
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./connectin-api/Front:/app
