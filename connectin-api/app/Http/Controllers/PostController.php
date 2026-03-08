@@ -13,8 +13,7 @@ class PostController extends Controller
      */
     public function index()
     {
-        $posts = Post::with('user')->latest()->get();
-        return response()->json($posts, 200);
+        return Post::with('user')->latest()->get();
     }
 
     /**
@@ -24,11 +23,16 @@ class PostController extends Controller
     {
       $validated = $request->validate([
         'content' => 'required|string|max:300'
+      ],[
+        'content.required' => "Vous ne pouvez pas publié de post vide"
       ]);
       $post = Post::create([
         "content" => $validated["content"],
         "user_id" => Auth::id(),
       ]);
+
+      $post->load('user');
+
     //   return response()->json($request, 201);
         return response()->json([
             'message' => "Poste publié !",
@@ -66,6 +70,9 @@ class PostController extends Controller
      */
     public function destroy(Post $post)
     {
+      if (!$post || $post->user_id !== Auth::id()) {
+        return response()->json(['message' => "Action non autorisé"], 403);
+    }
      $post->delete();
      return response()->json([
      'message' => "Le poste à bien était supprimé",

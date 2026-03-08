@@ -31,6 +31,9 @@ class User extends Authenticatable
         'updated_at'
     ];
 
+    public function user() {
+        return $this->belongsTo(User::class);
+    }
 
     public function posts() {
         return $this->hasMany(Post::class,'user_id', 'id');
@@ -47,13 +50,7 @@ class User extends Authenticatable
         return $this->hasMany(CommentLike::class,'user_id', 'id');
     }
 
-    public function User()
-    {
-        return $this->belongsTo(User::class, 'user_id')->withDefault([
-            'firstname' => 'Utilisateur',
-            'lastname' => 'Supprimé'
-        ]);
-    }
+    
     /**
      * The attributes that should be hidden for serialization.
      *
@@ -84,12 +81,12 @@ class User extends Authenticatable
             $this->posts()->update(['user_id' => null]);
             $this->comments()->update(['user_id' => null]);
         } else {
-            $this->post()->delete();
+            $this->posts()->delete();
             $this->comments()->delete();
         }
     // Supressions des likes sur les postes & commentaires
-        $this->PostLike()->delete();
-        $this->commentsLikes()->delete();
+        $this->postLikes()->delete();
+        $this->commentLikes()->delete();
 
         return $this->delete();
     }
