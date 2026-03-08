@@ -61,12 +61,10 @@ class UserController extends Controller
         ], 200);
     }
 
-    public function updatePassword(Request $request, $id) {
-        if(Auth::id() != $id) {
-            return response()->json(['message' => "Action non autorisée"], 403);
-        }
+    public function updatePassword(Request $request) {
+        /**@var \App\Models\User $user*/
+        $user = Auth::user();
 
-        $user = User::findOrFail($id);
 
         $request->validate([
         'current_password' => 'required|string',
@@ -76,7 +74,6 @@ class UserController extends Controller
         if (!Hash::check($request->current_password, $user->password)) {
             return response()->json(['message' => "L'ancien mot de passe est incorrect"], 422);
         }
-
         $user->update([
             'password' => Hash::make($request->new_password)
         ]);
@@ -88,13 +85,31 @@ class UserController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
+    public function destroy(request $request)
     {
-        if(Auth::id() != $id) {
-            return response()->json(['message' => "Action non autorisée"], 403);
+        $user = $request->user();
+
+        $keepContent = $request->boolean('keep_content');
+
+        if ($keepContent) {
+            $user->posts()->update(['user_id' => null]);
+            $user->comments()->update(['user_id' => null]);
+        } else {
+            $user->posts()->delete();
+            $user->comments()->delete();
         }
 
-        User::findOrFail($id)->delete();
-        return response()->json(['message' => "Compte supprimé", 200]);
+    // Supression des likes
+    $user->postLikes()->delete();
+    $user->commentLikes()->delete();
+
+    // Supressions des tokens & de l'utilisateur
+    $user->tokens()->delete();
+    $user->delete();
+
+    return response()->json([
+    'message' => 'Compte supprimé' . ($keepContent ? ' Contenu anonyme.' : " Contenu supprimé")
+    ], 200);
+
     }
-}
+};

@@ -13,8 +13,7 @@ class PostController extends Controller
      */
     public function index()
     {
-        $posts = Post::with('user')->latest()->get();
-        return response()->json($posts, 200);
+        return Post::with('user')->latest()->get();
     }
 
     /**
@@ -24,12 +23,20 @@ class PostController extends Controller
     {
       $validated = $request->validate([
         'content' => 'required|string|max:300'
+      ],[
+        'content.required' => "Vous ne pouvez pas publié de post vide"
       ]);
-      Post::create([
+      $post = Post::create([
         "content" => $validated["content"],
-        "user" => Auth::id()
+        "user_id" => Auth::id(),
       ]);
-      return response()->json($request, 201);
+
+      $post->load('user');
+
+    //   return response()->json($request, 201);
+        return response()->json([
+            'message' => "Poste publié !",
+            'post' => $post], 200);
     }
 
     /**
@@ -45,27 +52,30 @@ class PostController extends Controller
      */
     public function update(Request $request, Post $post)
     {
-        if (Auth::id() !== $post->user_id) {
-            return response()->json(["message" => "Modification non autorisé"], 403);
-        }
 
         $validated = $request->validate([
         "content" => "required|string|max:300"
         ]);
 
         $post->update($validated);
-        return response()->json($post, 200);
+        // return response()->json($post, 200);
+        return response()->json([
+        'message' => 'Poste modifié !',
+        'post' => $validated
+        ], 200);
     }
 
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(Request $request, Post $post)
+    public function destroy(Post $post)
     {
-        if (Auth::id() !== $post->user_id) {
-        return response()->json(['message' => 'Supression non autoisé'], 403);
+      if (!$post || $post->user_id !== Auth::id()) {
+        return response()->json(['message' => "Action non autorisé"], 403);
     }
      $post->delete();
-     return response()->json(['message' => "Le poste à bien était supprimé"], 200);
+     return response()->json([
+     'message' => "Le poste à bien était supprimé",
+     'post' => $post], 200);
     }
 }

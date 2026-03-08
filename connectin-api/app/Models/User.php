@@ -31,21 +31,26 @@ class User extends Authenticatable
         'updated_at'
     ];
 
+    public function user() {
+        return $this->belongsTo(User::class);
+    }
 
-    public function Post() {
+    public function posts() {
         return $this->hasMany(Post::class,'user_id', 'id');
     }
 
-    public function PostLike() {
+    public function postLikes() {
         return $this->hasMany(PostLike::class,'user_id', 'id');
     }
 
-    public function Comment() {
+    public function comments() {
         return $this->hasMany(Comment::class,'user_id', 'id');
     }
-    public function CommentLike() {
+    public function commentLikes() {
         return $this->hasMany(CommentLike::class,'user_id', 'id');
     }
+
+    
     /**
      * The attributes that should be hidden for serialization.
      *
@@ -67,5 +72,22 @@ class User extends Authenticatable
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
         ];
+    }
+
+    public function deleteAccount($keepContent = false)
+    {
+    // On garde les postes et commentaires mais n'affiche pas le nom de l'utilisateur
+        if($keepContent) {
+            $this->posts()->update(['user_id' => null]);
+            $this->comments()->update(['user_id' => null]);
+        } else {
+            $this->posts()->delete();
+            $this->comments()->delete();
+        }
+    // Supressions des likes sur les postes & commentaires
+        $this->postLikes()->delete();
+        $this->commentLikes()->delete();
+
+        return $this->delete();
     }
 }

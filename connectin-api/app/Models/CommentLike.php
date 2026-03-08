@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class CommentLike extends Model
 {
-    protected $table = 'comment_like';
+    protected $table = 'comment_likes';
 
     protected $fillable = [
         'id',
