@@ -7,9 +7,10 @@
 
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+
 </head>
-<body>
-    <div id="app" class="min-h-screen bg-white flex flex-col font-sans text-slate-900">
+<body class="min-h-screen bg-white flex flex-col font-sans text-slate-900" id="app">
     <header class="flex items-center justify-between px-10 py-6">
         <div class="flex items-center gap-2">
             <div class="text-blue-600">
@@ -37,11 +38,15 @@
             <div class="w-full space-y-4">
                 <h2 class="text-xl font-semibold mb-6">S'inscrire à Connect'in</h2>
                 <form @submit.prevent="register">
-                    <input v-model="firstname" type="text" placeholder="Entrez votre prénom" class="w-full p-3 border border-slate-300 rounded focus:ring-2 focus:ring-blue-500 outline-none">
-                    <input v-model="lastname" type="text" placeholder="Entrez votre nom" class="w-full p-3 border border-slate-300 rounded focus:ring-2 focus:ring-blue-500 outline-none">
-                    <input v-model="email" type="email" placeholder="Entrez votre email" class="w-full p-3 border border-slate-300 rounded focus:ring-2 focus:ring-blue-500 outline-none">
-                    <input v-model="password" type="password" placeholder="Entrez votre mot de passe" class="w-full p-3 border border-slate-300 rounded focus:ring-2 focus:ring-blue-500 outline-none">
-                    <button type="submit" class="w-full py-3 bg-gray-800 text-white font-bold rounded" id="btnRegister">Créer un compte</button>
+                    <input v-model="firstname" type="text" placeholder="Entrez votre prénom" class="w-full p-3 border mt-5 border-slate-300 rounded focus:ring-2 focus:ring-blue-500 outline-none">
+                    <input v-model="lastname" type="text" placeholder="Entrez votre nom" class="w-full p-3 border mt-5 border-slate-300 rounded focus:ring-2 focus:ring-blue-500 outline-none">
+                    <input v-model="email" type="email" placeholder="Entrez votre email" class="w-full p-3 border mt-5 border-slate-300 rounded focus:ring-2 focus:ring-blue-500 outline-none">
+                    <input v-model="password" type="password" placeholder="Entrez votre mot de passe" class="w-full p-3 mt-5 border border-slate-300 rounded focus:ring-2 focus:ring-blue-500 outline-none">
+                    <input v-model="password_confirmation" type="password" placeholder="Entrez votre mot de passe" class="w-full p-3 mt-5 border border-slate-300 rounded focus:ring-2 focus:ring-blue-500 outline-none">
+                    <p class="pt-2">Minimum 8 caractères</p>
+                    <p>Minimum 1 chiffre</p>
+                    <p>Minimum 1 symbole</p>
+                    <button type="submit" class="w-full  mt-2 py-3 bg-gray-800 text-white font-bold rounded cursor-pointer" id="btnRegister">Créer un compte</button>
                 </form>
                 
                 <div class="text-center text-slate-500 my-4 text-sm">Déjà un compte ?</div>
@@ -51,10 +56,9 @@
         </div>
     </main>
 
-    <footer class="mt-40 border-t border-slate-200 py-8 text-center text-slate-400 text-sm">
+    <footer class="mt-9 border-t border-slate-200 py-8 text-center text-slate-400 text-sm">
         © 2026 Connect'in. Tous droits réservés
     </footer>
-</div>
 </body>
-<script src="script.js"></script>
+<script src="register.js"></script>
 </html>

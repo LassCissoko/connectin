@@ -21,6 +21,15 @@ class AuthController extends Controller
         "lastname" => ["required", "string", "max:255"],
         "email" => ["email", "required", "unique:users"], // unique permet de vérifer que l'email est pas déja dans la BDD
         "password"=> ["required", "confirmed", Password::defaults()]
+        ], [
+        // Message en cas de champ non remplie
+        'firstname.required' => "Le prénom est obligatoire.",
+        'lastname.required' => "Le nom est obligatoire.",
+        'email.required' => 'Veuillez entrez votre email.',
+        'email.unique' => 'Cet email est déjà utilisé, veuillez vous connecter.',
+        'email.email' => 'Veuillez entrer une adresse email valide.',
+        'password.required' => 'Veuillez entrez un mot de passe',
+        'password.confirmed' => 'Les mots de passe ne correspondent pas.'
         ]);
 
         $user = User::create([
@@ -41,8 +50,13 @@ class AuthController extends Controller
 
     public function login(Request $request) {
         $request->validate([
-        'email' => 'required',
+        'email' => 'required|email',
         'password' => 'required'
+        ],[
+        'email.required' => 'Veuillez entrez votre email.',
+        'email.email' => 'Veuillez entrer une adresse email valide.',
+        'password.required' => 'Veuillez entrez un mot de passe',
+        'password.confirmed' => 'Les mots de passe ne correspondent pas.'
         ]);
 
         if (Auth::attempt($request->only('email', 'password'))) {
