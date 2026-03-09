@@ -1,13 +1,13 @@
 const app = Vue.createApp({
     data() {
         return {
-            // Données du profil
+            
             user: {
                 firstname: "",
                 lastname: "",
                 email: ""
             },
-            // Données pour le mot de passe
+            
             passwordData: {
                 current_password: "",
                 password: "",
@@ -22,7 +22,7 @@ const app = Vue.createApp({
             return;
         }
 
-        // Charger les infos actuelles au démarrage
+        
         this.fetchUser(token);
     },
     methods: {
@@ -57,7 +57,7 @@ const app = Vue.createApp({
             })
             .then(response => {
                 alert("Mot de passe modifié avec succès !");
-                // Réinitialiser les champs
+                
                 this.passwordData = { current_password: "", password: "", password_confirmation: "" };
             })
             .catch(err => {
