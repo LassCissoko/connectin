@@ -13,6 +13,7 @@ class PostLike extends Model
         'id',
         'user_id',
         'post_id',
+        'status',
         'created_at',
         'updated_at'
     ];

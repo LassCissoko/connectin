@@ -9,16 +9,25 @@ class Post extends Model
     protected $table = 'posts';
 
     protected $fillable = [
-        'id',
         'user_id',
         'content',
-        'post_likes',
-        'created_at',
-        'updated_at'
+        'image_path',
     ];
 
-    public function user() {
-        return $this->belongsTo(User::class, 'user_id', 'id');
+    protected $appends = ['image_url'];
+
+    public function getImageUrlAttribute(): ?string
+    {
+        return $this->image_path ? asset('storage/' . $this->image_path) : null;
+    }
+
+    public function user()
+    {
+        return $this->belongsTo(User::class, 'user_id')->withDefault([
+            'firstname' => 'Utilisateur',
+            'lastname'  => 'supprimé',
+            'avatar'    => null,
+        ]);
     }
 
     public function likes()
@@ -26,8 +35,8 @@ class Post extends Model
         return $this->hasMany(PostLike::class);
     }
 
-    public function comments() {
+    public function comments()
+    {
         return $this->hasMany(Comment::class);
     }
 }
-    

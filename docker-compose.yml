@@ -8,9 +8,9 @@ services:
       - ./connectin-api:/var/www/html
 
   front:
-    build: ./connectin-api/Front
+    build: ./connectin-api/front
     container_name: front-app
     ports:
-      - "5173:5173"
+      - "5173:80"
     volumes:
-      - ./connectin-api/Front:/app
+      - ./connectin-api/front:/usr/share/nginx/html

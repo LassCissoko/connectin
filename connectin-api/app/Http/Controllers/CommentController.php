@@ -8,67 +8,66 @@ use App\Models\{Comment, Post};
 
 class CommentController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
-    public function index()
+    public function byPost(Post $post)
     {
-        $comments = Comment::with('user')->latest()->get();
-        return response()->json($comments, 200);
+        $comments = $post->comments()
+            ->with('user')
+            ->withCount('likes')
+            ->latest()
+            ->get();
+
+        $userId = Auth::id();
+        $comments->transform(function ($comment) use ($userId) {
+            $comment->user_liked = $comment->likes()->where('user_id', $userId)->exists();
+            return $comment;
+        });
+
+        return response()->json($comments);
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
     public function store(Request $request, Post $post)
     {
         $validated = $request->validate([
-        'content' => 'required|string|max:300',
-      ]);
+            'content' => 'required|string|max:500',
+        ], [
+            'content.required' => 'Le commentaire ne peut pas être vide.',
+        ]);
 
-      $comment = $post->comments()->create([
-        'content' => $validated['content'],
-        'user_id' => Auth::id()
-      ]);
+        $comment = $post->comments()->create([
+            'content' => $validated['content'],
+            'user_id' => Auth::id(),
+        ]);
 
-      return response()->json($comment, 201);
+        $comment->load('user');
+        $comment->loadCount('likes');
+        $comment->user_liked = false;
+
+        return response()->json($comment, 201);
     }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(string $id)
-    {
-        //
-    }
-
-    /**
-     * Update the specified resource in storage.
-     */
     public function update(Request $request, Comment $comment)
     {
+        if ($comment->user_id !== Auth::id()) {
+            return response()->json(['message' => 'Action non autorisée'], 403);
+        }
 
         $validated = $request->validate([
-        "content" => "required|string|max:300"
+            'content' => 'required|string|max:500',
         ]);
 
         $comment->update($validated);
-        return response()->json([
-            'status' => 'Commentaire modifié !',
-            'new_commentaire' => $validated], 200);
+
+        return response()->json(['message' => 'Commentaire modifié !', 'comment' => $comment]);
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(Request $request, Comment $comment)
+    public function destroy(Comment $comment)
     {
-        if (Auth::id() != $comment->user_id) {
-            return response()->json(["message" => "Supression non autorisé"], 403);
+        if ($comment->user_id !== Auth::id()) {
+            return response()->json(['message' => 'Action non autorisée'], 403);
         }
+
         $comment->delete();
-        return response()->json([
-            "status" => "Le commentaire à bien était supprimé",
-            'comment' => $comment], 200);
+
+        return response()->json(['message' => 'Commentaire supprimé.']);
     }
 }
